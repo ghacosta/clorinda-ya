@@ -82,6 +82,47 @@ function pronostico(k = 'pilcomayo') {
   return { emitido: new Date(p.emitido), serie, pico };
 }
 
+/* ---------- mensaje de WhatsApp ---------- */
+
+/* Último valor y cambio de una estación de la DMH, desde la lectura anterior */
+function ultimoDMH(nombre) {
+  const dmh = fuente('dmh') || {};
+  const s = Object.keys(dmh).sort().filter(f => dmh[f][nombre] != null).map(f => [diaLocal(f), dmh[f][nombre]]);
+  if (!s.length) return null;
+  const u = s.at(-1), pr = s.at(-2);
+  return { alt: u[1], fecha: u[0], cambio: pr ? (u[1] - pr[1]) / Math.max(1, Math.round((u[0] - pr[0]) / (24 * H))) : null };
+}
+
+const flecha = c => c == null ? '' : c > 0.005 ? '▲' : c < -0.005 ? '▼' : '=';
+
+/* Formato de WhatsApp: *negrita*, _cursiva_ */
+function mensajeWhatsApp(a, r, p) {
+  const L = [];
+  L.push('🌊 *Río Paraguay en Puerto Pilcomayo (Clorinda)*');
+  L.push(`*${fmt(a.altura)} m*${a.fecha ? ` _(${fechaHora(a.fecha)})_` : ''}`);
+  if (a.cambio24 != null) L.push(`${flecha(a.cambio24)} ${firmado(a.cambio24 * 100, 0)} cm en las últimas 24 h`);
+  L.push(`Evacuación: ${fmt(a.evac)} m · Récord: ${fmt(r.altura)} m (${r.anio})`);
+
+  const est = ['Vallemí', 'Concepción', 'Rosario', 'Asunción'].map(n => [n, ultimoDMH(n)]).filter(x => x[1]);
+  if (est.length) {
+    const f = est.map(x => x[1].fecha).sort((x, y) => y - x)[0];
+    L.push('', `📍 *Tendencia aguas arriba* _(DMH Paraguay, ${fechaCorta(f)})_`);
+    for (const [n, e] of est)
+      L.push(`• ${n}: *${fmt(e.alt)} m*${e.cambio != null ? ` ${flecha(e.cambio)} ${firmado(e.cambio * 100, 0)} cm/día` : ''}`);
+  }
+
+  const prox = (p?.serie || []).filter(x => x.f > new Date()).slice(0, 5);
+  if (prox.length) {
+    L.push('', '📈 *Pronóstico próximos 5 días*', '_Modelo del INA, puede variar diariamente_');
+    for (const x of prox)
+      L.push(`• ${diaLargo(x.f)}: *${fmt(x.m)} m*${x.m > r.altura ? ' ⚠️' : ''}`);
+    if (prox.some(x => x.m > r.altura)) L.push(`_⚠️ = por encima del récord de ${r.anio}_`);
+  }
+
+  L.push('', `🔗 Más info: ${location.href.split('#')[0]}`);
+  return L.join('\n');
+}
+
 /* ---------- tapa ---------- */
 
 function tapa() {
@@ -112,11 +153,7 @@ function tapa() {
   $('titular').textContent = t;
   document.title = `${fmt(a.altura)} m · ${t} · Clorinda Ya`;
 
-  const msj = `Río Paraguay en Puerto Pilcomayo (Clorinda): ${fmt(a.altura)} m (${a.fecha ? fechaHora(a.fecha) : ''})` +
-    (a.cambio24 != null ? `, ${firmado(a.cambio24 * 100, 0)} cm en 24 h` : '') +
-    `. Evacuación: ${fmt(a.evac)} m. Récord: ${fmt(r.altura)} m (${r.anio}).` +
-    (p?.pico ? ` Pronóstico del modelo del INA (puede variar a diario): ${fmt(p.pico.m)} m el ${fechaCorta(p.pico.f)}.` : '') +
-    ` Más info: ${location.href.split('#')[0]}`;
+  const msj = mensajeWhatsApp(a, r, p);
   $('wsp').href = 'https://wa.me/?text=' + encodeURIComponent(msj);
   return { a, r, p };
 }
