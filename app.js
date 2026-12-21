@@ -111,12 +111,10 @@ function mensajeWhatsApp(a, r, p) {
       L.push(`• ${n}: *${fmt(e.alt)} m*${e.cambio != null ? ` ${flecha(e.cambio)} ${firmado(e.cambio * 100, 0)} cm/día` : ''}`);
   }
 
-  const prox = (p?.serie || []).filter(x => x.f > new Date()).slice(0, 5);
-  if (prox.length) {
-    L.push('', '📈 *Pronóstico próximos 5 días*', '_Modelo del INA, puede variar diariamente_');
-    for (const x of prox)
-      L.push(`• ${diaLargo(x.f)}: *${fmt(x.m)} m*${x.m > r.altura ? ' ⚠️' : ''}`);
-    if (prox.some(x => x.m > r.altura)) L.push(`_⚠️ = por encima del récord de ${r.anio}_`);
+  const manana = (p?.serie || []).find(x => x.f > new Date());
+  if (manana) {
+    L.push('', `📈 *Pronóstico para mañana (${diaLargo(manana.f)})*: *${fmt(manana.m)} m*`);
+    L.push('_Modelo del INA, puede variar diariamente_');
   }
 
   L.push('', `🔗 Más info: ${location.href.split('#')[0]}`);
