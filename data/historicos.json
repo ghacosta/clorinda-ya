@@ -1,0 +1,58 @@
+{
+ "estacion": "Puerto Pilcomayo",
+ "desde": "1910",
+ "fuente": "INA, serie 55 (escala de Prefectura), registros desde 1910",
+ "calculado": "2026-12-21T11:19-03:00",
+ "maximos_anuales": [
+  {
+   "anio": "1983",
+   "altura": 9.22,
+   "fecha": "1983-05-30"
+  },
+  {
+   "anio": "1992",
+   "altura": 8.8,
+   "fecha": "1992-06-06"
+  },
+  {
+   "anio": "2026",
+   "altura": 8.66,
+   "fecha": "2026-12-20"
+  },
+  {
+   "anio": "2016",
+   "altura": 8.3,
+   "fecha": "2016-01-01"
+  },
+  {
+   "anio": "2015",
+   "altura": 8.27,
+   "fecha": "2015-12-30"
+  },
+  {
+   "anio": "1982",
+   "altura": 8.04,
+   "fecha": "1982-07-25"
+  },
+  {
+   "anio": "1988",
+   "altura": 8.04,
+   "fecha": "1988-07-16"
+  },
+  {
+   "anio": "2019",
+   "altura": 8.03,
+   "fecha": "2019-05-29"
+  },
+  {
+   "anio": "2014",
+   "altura": 7.85,
+   "fecha": "2014-07-12"
+  },
+  {
+   "anio": "1919",
+   "altura": 7.82,
+   "fecha": "1919-06-14"
+  }
+ ]
+}

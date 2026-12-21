@@ -1,0 +1,45 @@
+{
+ "2026-12-14": {
+  "Concepción": 7.69,
+  "_fuente": "https://www.meteorologia.gov.py/2026/12/106414/"
+ },
+ "2026-12-15": {
+  "Concepción": 7.87,
+  "_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay/"
+ },
+ "2026-12-16": {
+  "Concepción": 8.1,
+  "Rosario": 8.02,
+  "Villeta": 7.32,
+  "_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-2/"
+ },
+ "2026-12-19": {
+  "Vallemí": 7.7,
+  "Concepción": 8.68,
+  "Rosario": 8.52,
+  "Asunción": 8.07,
+  "Villeta": 7.96,
+  "_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-19-12-2026/"
+ },
+ "2026-12-20": {
+  "Vallemí": 8.15,
+  "Concepción": 9.04,
+  "Rosario": 8.75,
+  "Asunción": 8.26,
+  "Pilar": 8.28,
+  "Villeta": 8.15,
+  "Isla Margarita": 7.32,
+  "Alberdi": 8.83,
+  "_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/"
+ },
+ "2026-12-21": {
+  "Isla Margarita": 7.37,
+  "Vallemí": 7.84,
+  "Concepción": 9.3,
+  "Rosario": 8.9,
+  "Asunción": 8.5,
+  "Villeta": 8.36,
+  "Pilar": 8.47,
+  "_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-3/"
+ }
+}

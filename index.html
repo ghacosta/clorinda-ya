@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clorinda Ya · Río Paraguay en Clorinda</title>
+<meta name="description" content="Altura del río Paraguay en Puerto Pilcomayo (Clorinda), pronóstico del INA, niveles aguas arriba y lluvia en la cuenca. Datos oficiales actualizados cada 30 minutos.">
+<meta property="og:title" content="Clorinda Ya · ¿Cómo está el río Paraguay?">
+<meta property="og:description" content="Altura actual en Puerto Pilcomayo, pronóstico oficial del INA, niveles aguas arriba y lluvias en la cuenca.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d3440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="tapa">
+  <div class="ancho">
+    <p class="marca">Clorinda Ya <span>· monitoreo comunitario del río</span></p>
+    <h1 id="titular">Cargando el estado del río Paraguay…</h1>
+    <div class="tapa-grid">
+      <div class="lectura">
+        <p class="rotulo">Río Paraguay en Puerto Pilcomayo (Clorinda)</p>
+        <p class="altura"><span id="altura">–</span><small> m</small></p>
+        <p id="estado" class="estado">–</p>
+        <p id="cambio" class="cambio"></p>
+        <p id="hora" class="hora"></p>
+        <a id="wsp" class="boton" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+      </div>
+      <figure class="grafico-principal">
+        <svg id="g-principal" role="img" aria-label="Altura del río en los últimos 30 días y pronóstico del INA"></svg>
+        <figcaption>Últimos 30 días (Prefectura e INA) y pronóstico oficial del INA con su rango de incertidumbre.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<nav class="secciones scroll">
+  <div class="ancho">
+    <a href="#pronostico">Pronóstico</a>
+    <a href="#aguas-arriba">Aguas arriba</a>
+    <a href="#lluvia">Lluvia</a>
+    <a href="#pilcomayo">Río Pilcomayo</a>
+    <a href="#historia">Récords</a>
+    <a href="#fuentes">Fuentes</a>
+  </div>
+</nav>
+
+<main>
+  <section id="pronostico" class="banda">
+    <div class="ancho">
+      <h2 id="pron-titulo">Pronóstico del INA</h2>
+      <p id="pron-texto" class="lead"></p>
+      <div id="pron-filas" class="filas"></div>
+      <p class="nota">Rango: valores inferior y superior que publica el INA. El pronóstico se actualiza todos los días, así que conviene volver a mirarlo.</p>
+    </div>
+  </section>
+
+  <section id="aguas-arriba" class="banda alterna">
+    <div class="ancho">
+      <h2 id="arriba-titulo">Qué viene aguas arriba</h2>
+      <p class="lead">El río Paraguay baja de norte a sur. Si las estaciones de arriba siguen subiendo, la crecida todavía no llegó a su pico en Clorinda.</p>
+      <div class="scroll">
+        <table id="arriba" class="tabla">
+          <thead><tr><th>Estación</th><th>Altura</th><th>Cambio</th><th>Últimos días</th><th>Fuente</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="nota">Cada escala tiene su propio cero, así que las alturas no se comparan entre estaciones: lo que importa es si suben o bajan. Las estaciones paraguayas se leen de los partes diarios de la DMH.</p>
+    </div>
+  </section>
+
+  <section id="lluvia" class="banda">
+    <div class="ancho">
+      <h2 id="lluvia-titulo">Lluvia en la cuenca</h2>
+      <p class="lead">Milímetros caídos en los últimos 7 días y previstos para los próximos 7, de aguas arriba hacia Clorinda.</p>
+      <div id="lluvia-filas" class="lluvias"></div>
+      <p class="nota">Pronóstico meteorológico de modelos globales (Open-Meteo). Más de 50 mm en pocos días sobre la cuenca media sostiene la crecida; la lluvia local en Clorinda anega barrios aunque el río no suba.</p>
+    </div>
+  </section>
+
+  <section id="pilcomayo" class="banda alterna">
+    <div class="ancho">
+      <h2>Río Pilcomayo</h2>
+      <p class="lead">El Pilcomayo no tiene escalas oficiales con datos recientes cerca de Clorinda. Se muestra el caudal estimado por el modelo global GloFAS en Misión La Paz, aguas arriba, como referencia de tendencia.</p>
+      <figure>
+        <svg id="g-pilcomayo" role="img" aria-label="Caudal modelado del río Pilcomayo"></svg>
+        <figcaption id="pilco-cap">Caudal en m³/s. Línea punteada: valor típico para la fecha (mediana del modelo).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="historia" class="banda">
+    <div class="ancho">
+      <h2 id="hist-titulo">Las crecidas más altas desde 1910</h2>
+      <div id="hist-filas" class="filas"></div>
+      <p class="nota" id="hist-nota"></p>
+    </div>
+  </section>
+
+  <section id="fuentes" class="banda alterna">
+    <div class="ancho">
+      <h2>Fuentes y aviso</h2>
+      <p><strong>Esta página no reemplaza a las autoridades.</strong> Ante una evacuación seguí las indicaciones de Defensa Civil y del Municipio. Emergencias: <strong>911</strong> · Bomberos <strong>100</strong> · Emergencias médicas <strong>107</strong> · Defensa Civil <strong>103</strong>.</p>
+      <ul id="lista-fuentes" class="fuentes"></ul>
+      <p class="nota" id="generado"></p>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
