@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
-# Ejecutar el Worker cerca del servidor de Prefectura (Argentina), y no cerca de
-# quien lo consulta: desde algunos datacenters de Cloudflare Prefectura no responde.
+# Ejecutar el Worker en Sudamérica (São Paulo), y no cerca de quien lo consulta:
+# desde algunos datacenters de Cloudflare (p. ej. LAX, PDX) Prefectura no responde.
 [placement]
-hostname = "contenidosweb.prefecturanaval.gob.ar"
+region = "aws:sa-east-1"

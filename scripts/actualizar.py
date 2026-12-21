@@ -122,9 +122,12 @@ PNA_INTENTOS, PNA_TIMEOUT = 2, 20
 
 def bajar_pna(consulta=""):
     errores = []
-    for base in filter(None, [PNA_PUENTE, PNA]):
+    # El puente a veces falla por DNS (error 1016 de Cloudflare): se reintenta más
+    for base, intentos in ((PNA_PUENTE, 4), (PNA, PNA_INTENTOS)):
+        if not base:
+            continue
         try:
-            return bajar(base + consulta, intentos=PNA_INTENTOS, timeout=PNA_TIMEOUT)
+            return bajar(base + consulta, intentos=intentos, timeout=PNA_TIMEOUT)
         except Exception as e:  # noqa: BLE001
             errores.append(str(e))
     raise RuntimeError(" | ".join(errores))
