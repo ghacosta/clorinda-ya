@@ -34,6 +34,15 @@ Endpoints útiles del INA:
 - Observaciones: `/a5/obs/puntual/series/55/observaciones?timestart=2026-12-01&timeend=2026-12-31`
 - Pronóstico: `/a5/sim/calibrados/312/corridas/last?estacion_id=55&var_id=2&includeProno=true`
 
+## Estadísticas
+
+Visitas y clics con [GoatCounter](https://www.goatcounter.com/), sin cookies. Panel: https://clorinda-ya.goatcounter.com
+
+- `compartir-whatsapp`: clics en el botón de WhatsApp.
+- `instagram`: clics en el link del pie.
+
+Para contar otro botón, agregale `data-goatcounter-click="nombre"`. GoatCounter no cuenta las visitas desde `localhost`.
+
 ## Probar en tu computadora
 
 ```sh
