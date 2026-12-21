@@ -1,6 +1,6 @@
 # Clorinda Ya
 
-Monitoreo comunitario del río Paraguay en Clorinda (Formosa): altura actual en Puerto Pilcomayo, pronóstico oficial del INA, niveles aguas arriba y lluvia en la cuenca, en una sola página pensada para el celular y para compartir por WhatsApp.
+Monitoreo comunitario del río Paraguay en Clorinda (Formosa): altura actual en Puerto Pilcomayo, pronóstico del modelo del INA, niveles aguas arriba y lluvia en la cuenca, en una sola página pensada para el celular y para compartir por WhatsApp.
 
 **No reemplaza a las autoridades.** Ante una evacuación, seguir a Defensa Civil y al Municipio.
 
@@ -20,10 +20,12 @@ scripts/actualizar.py  ──(cada 30 min, GitHub Actions)──>  data/datos.js
 | Fuente | Qué aporta | Acceso |
 |---|---|---|
 | [Prefectura Naval](https://contenidosweb.prefecturanaval.gob.ar/alturas/) | Altura cada 3 h en Pto. Pilcomayo, Formosa, Bermejo, Las Palmas, Isla del Cerrito, con umbrales de alerta y evacuación | Scraping de HTML (sin CORS) |
-| [INA, API a5](https://alerta.ina.gob.ar/a5/) | Pronóstico oficial a 9 días con rango (calibrado 312), observaciones diarias y la serie histórica desde 1910 | JSON público, con CORS |
+| [INA, API a5](https://alerta.ina.gob.ar/a5/) | Pronóstico a 9 días con rango del modelo `tabprono_paraguay` (calibrado 312), observaciones diarias y la serie histórica desde 1910 | JSON público, con CORS |
 | [DMH Paraguay](https://www.meteorologia.gov.py/) | Niveles aguas arriba: Vallemí, Concepción, Rosario, Asunción, Villeta, Alberdi, Pilar e Isla Margarita | API de WordPress (los posts diarios "Niveles del río Paraguay") |
 | [Open-Meteo](https://open-meteo.com/) | Lluvia de los últimos 7 días y pronóstico a 7 días en 8 puntos de la cuenca | JSON, sin clave |
 | [Open-Meteo Flood / GloFAS](https://open-meteo.com/en/docs/flood-api) | Caudal modelado del río Pilcomayo (no hay escalas oficiales con datos recientes) | JSON, sin clave |
+
+Sobre el pronóstico: no figura en los boletines públicos del INA (el reporte diario solo dice "aguas altas" y la tabla de pronósticos en PDF cubre solo el Paraná). Sale del sistema de datos del INA, así que la página lo presenta como "pronóstico del modelo del INA, publicado en su sistema de datos. Esta información puede variar diariamente", con link al JSON.
 
 Endpoints útiles del INA:
 

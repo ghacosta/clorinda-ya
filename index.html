@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clorinda Ya · Río Paraguay en Clorinda</title>
-<meta name="description" content="Altura del río Paraguay en Puerto Pilcomayo (Clorinda), pronóstico del INA, niveles aguas arriba y lluvia en la cuenca. Datos oficiales actualizados cada 30 minutos.">
+<meta name="description" content="Altura del río Paraguay en Puerto Pilcomayo (Clorinda), pronóstico del INA, niveles aguas arriba y lluvia en la cuenca. Datos de Prefectura, INA y DMH actualizados cada 30 minutos.">
 <meta property="og:title" content="Clorinda Ya · ¿Cómo está el río Paraguay?">
-<meta property="og:description" content="Altura actual en Puerto Pilcomayo, pronóstico oficial del INA, niveles aguas arriba y lluvias en la cuenca.">
+<meta property="og:description" content="Altura actual en Puerto Pilcomayo, pronóstico del modelo del INA, niveles aguas arriba y lluvias en la cuenca.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d3440">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +30,8 @@
         <a id="wsp" class="boton" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
       </div>
       <figure class="grafico-principal">
-        <svg id="g-principal" role="img" aria-label="Altura del río en los últimos 30 días y pronóstico del INA"></svg>
-        <figcaption>Últimos 30 días (Prefectura e INA) y pronóstico oficial del INA con su rango de incertidumbre.</figcaption>
+        <svg id="g-principal" role="img" aria-label="Altura del río en los últimos 30 días y pronóstico del modelo del INA"></svg>
+        <figcaption>Últimos 30 días (Prefectura e INA) y pronóstico con su rango de incertidumbre. Pronóstico del modelo del INA, publicado en su sistema de datos. Esta información puede variar diariamente. <a href="https://alerta.ina.gob.ar/a5/sim/calibrados/312/corridas/last?estacion_id=55&amp;var_id=2&amp;includeProno=true" target="_blank" rel="noopener">Ver datos del INA (JSON)</a>.</figcaption>
       </figure>
     </div>
   </div>
@@ -51,10 +51,11 @@
 <main>
   <section id="pronostico" class="banda">
     <div class="ancho">
-      <h2 id="pron-titulo">Pronóstico del INA</h2>
+      <h2 id="pron-titulo">Pronóstico del modelo del INA</h2>
+      <p class="aclaracion"><strong>Pronóstico del modelo del INA, publicado en su sistema de datos.</strong> Esta información puede variar diariamente. <a href="https://alerta.ina.gob.ar/a5/sim/calibrados/312/corridas/last?estacion_id=55&amp;var_id=2&amp;includeProno=true" target="_blank" rel="noopener">Ver los datos originales del INA (JSON)</a>.</p>
       <p id="pron-texto" class="lead"></p>
       <div id="pron-filas" class="filas"></div>
-      <p class="nota">Rango: valores inferior y superior que publica el INA. El pronóstico se actualiza todos los días, así que conviene volver a mirarlo.</p>
+      <p class="nota">Rango: valores inferior y superior que da el modelo del INA (calibrado 312, «tabprono_paraguay»). No figura en los boletines del INA: sale de su sistema de datos.</p>
     </div>
   </section>
 

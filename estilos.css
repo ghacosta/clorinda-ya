@@ -57,6 +57,7 @@ svg text{font:12px Inter,sans-serif}
 .banda{padding:44px 0}
 .alterna{background:var(--bg2)}
 .lead{font-size:17px;max-width:70ch;color:var(--suave);margin:0 0 20px}
+.aclaracion{max-width:80ch;margin:0 0 16px;padding:10px 14px;border-inline-start:4px solid var(--alerta);background:var(--bg2);font-size:15px}
 .nota{font-size:13px;color:var(--suave);max-width:80ch;margin-top:16px}
 
 /* Filas de barras */

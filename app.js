@@ -105,7 +105,7 @@ function tapa() {
 
   let t;
   if (a.altura >= r.altura) t = `El río Paraguay superó el récord de ${r.anio} en Clorinda`;
-  else if (p?.pico && p.pico.m > r.altura) t = `El río sigue creciendo y el INA prevé superar el récord de ${r.anio}`;
+  else if (p?.pico && p.pico.m > r.altura) t = `El río sigue creciendo y el modelo del INA prevé superar el récord de ${r.anio}`;
   else if (tendencia === 'crece') t = 'El río Paraguay sigue creciendo en Clorinda';
   else if (tendencia === 'baja') t = 'El río Paraguay empieza a bajar en Clorinda';
   else t = 'El río Paraguay se mantiene en Clorinda';
@@ -115,7 +115,7 @@ function tapa() {
   const msj = `Río Paraguay en Puerto Pilcomayo (Clorinda): ${fmt(a.altura)} m (${a.fecha ? fechaHora(a.fecha) : ''})` +
     (a.cambio24 != null ? `, ${firmado(a.cambio24 * 100, 0)} cm en 24 h` : '') +
     `. Evacuación: ${fmt(a.evac)} m. Récord: ${fmt(r.altura)} m (${r.anio}).` +
-    (p?.pico ? ` Pronóstico INA: ${fmt(p.pico.m)} m el ${fechaCorta(p.pico.f)}.` : '') +
+    (p?.pico ? ` Pronóstico del modelo del INA (puede variar a diario): ${fmt(p.pico.m)} m el ${fechaCorta(p.pico.f)}.` : '') +
     ` Más info: ${location.href.split('#')[0]}`;
   $('wsp').href = 'https://wa.me/?text=' + encodeURIComponent(msj);
   return { a, r, p };
@@ -164,14 +164,14 @@ function graficoPrincipal() {
 /* ---------- pronóstico ---------- */
 
 function seccionPronostico({ a, r, p }) {
-  if (!p?.serie.length) { $('pron-texto').textContent = 'El pronóstico del INA no está disponible en este momento.'; return; }
+  if (!p?.serie.length) { $('pron-texto').textContent = 'El pronóstico del modelo del INA no está disponible en este momento.'; return; }
   const pico = p.pico, ult = p.serie.at(-1);
   const supera = p.serie.find(x => x.m > r.altura);
   $('pron-titulo').textContent = pico.m > a.altura + 0.05
-    ? `El INA prevé que el río siga subiendo hasta ${fmt(pico.m)} m`
-    : `El INA prevé que el río se estabilice o baje`;
+    ? `El modelo del INA prevé que el río siga subiendo hasta ${fmt(pico.m)} m`
+    : `El modelo del INA prevé que el río se estabilice o baje`;
   $('pron-texto').textContent =
-    `Pronóstico emitido el ${fechaHora(p.emitido)} para Puerto Pilcomayo. ` +
+    `Corrida del modelo del ${fechaHora(p.emitido)} para Puerto Pilcomayo. ` +
     `El valor más alto previsto es ${fmt(pico.m)} m el ${diaLargo(pico.f)} (rango ${fmt(pico.i)} a ${fmt(pico.s)} m). ` +
     (supera ? `Superaría el récord de ${r.anio} (${fmt(r.altura)} m) a partir del ${diaLargo(supera.f)}. ` : '') +
     (ult === pico && pico.m > a.altura ? 'El pronóstico termina todavía en subida: el pico podría llegar después.' : '');
@@ -307,7 +307,7 @@ function historia({ a, p }) {
   $('hist-titulo').textContent = pos === 1 ? `Esta es la crecida más alta registrada desde ${HIST.desde}` : `Esta crecida ya es la ${pos}ª más alta desde ${HIST.desde}`;
   $('hist-filas').innerHTML = filas.map(x => `
     <div class="fila ${x.anio === anio || x.pron ? 'destacada' : ''}">
-      <span>${esc(x.pron ? 'Pronóstico INA' : x.anio)}</span>
+      <span>${esc(x.pron ? 'Modelo INA' : x.anio)}</span>
       <span class="pista"><span class="barra" style="width:${(x.altura - lo) / (hi - lo) * 100}%;${x.pron ? 'opacity:.5' : ''}"></span></span>
       <span class="val">${fmt(x.altura)} m${x.fecha ? `<small>${esc(fechaCorta(diaLocal(x.fecha)))}</small>` : x.anio === anio ? '<small>hoy</small>' : ''}</span>
     </div>`).join('');
@@ -318,7 +318,8 @@ function historia({ a, p }) {
 
 const FUENTES = [
   ['pna_tabla', 'Prefectura Naval Argentina — alturas de los ríos', 'https://contenidosweb.prefecturanaval.gob.ar/alturas/'],
-  ['ina_pronostico_pilcomayo', 'INA — Alerta hidrológico Cuenca del Plata (pronóstico y observaciones)', 'https://alerta.ina.gob.ar/a5/diario/reporte_diario'],
+  ['ina_observado_pilcomayo', 'INA — Alerta hidrológico Cuenca del Plata (reporte diario y observaciones)', 'https://alerta.ina.gob.ar/a5/diario/reporte_diario'],
+  ['ina_pronostico_pilcomayo', 'INA — pronóstico del modelo para Puerto Pilcomayo (JSON de su sistema de datos; puede variar diariamente)', 'https://alerta.ina.gob.ar/a5/sim/calibrados/312/corridas/last?estacion_id=55&var_id=2&includeProno=true'],
   ['dmh', 'DMH Paraguay — niveles del río Paraguay', 'https://www.meteorologia.gov.py/'],
   ['lluvia', 'Open-Meteo — pronóstico de lluvia', 'https://open-meteo.com/'],
   ['caudales', 'Open-Meteo / GloFAS (Copernicus) — caudal modelado', 'https://open-meteo.com/en/docs/flood-api'],
