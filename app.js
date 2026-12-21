@@ -56,9 +56,10 @@ function actual() {
   const fila = (fuente('pna_tabla') || []).find(f => f.id === '490');
   const serie = serieObservada();
   const ult = serie.at(-1);
-  const a = fila && fila.altura != null
-    ? { altura: fila.altura, fecha: new Date(fila.fecha), alerta: fila.alerta, evac: fila.evacuacion }
-    : { altura: ult?.[1], fecha: ult?.[0], alerta: 5.35, evac: 6.0 };
+  // Se usa la lectura más nueva entre la tabla de Prefectura y la serie (Prefectura + INA)
+  const a = fila && fila.altura != null && !(ult && ult[0] > new Date(fila.fecha))
+    ? { altura: fila.altura, fecha: new Date(fila.fecha), alerta: fila.alerta, evac: fila.evacuacion, origen: 'Prefectura' }
+    : { altura: ult?.[1], fecha: ult?.[0], alerta: fila?.alerta ?? 5.35, evac: fila?.evacuacion ?? 6.0, origen: 'INA' };
   a.cambio24 = ritmo(serie, a.fecha, a.altura);
   const hace72 = valorCerca(serie, a.fecha - 72 * H, 12 * H);
   a.cambio72 = hace72 ? (a.altura - hace72[1]) / ((a.fecha - hace72[0]) / (24 * H)) : null;
@@ -99,7 +100,8 @@ function tapa() {
   if (a.cambio24 != null) partes.push(`${firmado(a.cambio24 * 100, 0)} cm en las últimas 24 h`);
   if (a.cambio72 != null) partes.push(`promedio ${firmado(a.cambio72 * 100, 0)} cm/día en 3 días`);
   $('cambio').textContent = partes.join(' · ');
-  $('hora').textContent = a.fecha ? `Lectura de Prefectura del ${fechaHora(a.fecha)}. ${fmt(a.altura - a.evac)} m sobre evacuación, ${fmt(Math.abs(r.altura - a.altura))} m ${a.altura >= r.altura ? 'sobre' : 'debajo de'}l récord de ${r.anio}.` : '';
+  const horas = a.fecha ? (Date.now() - a.fecha) / H : 0;
+  $('hora').textContent = a.fecha ? (horas > 6 ? `Atención: la última lectura disponible es de hace ${Math.round(horas)} h. ` : '') + `Lectura ${a.origen === 'INA' ? 'diaria del INA' : 'de Prefectura'} del ${fechaHora(a.fecha)}. ${fmt(a.altura - a.evac)} m sobre evacuación, ${fmt(Math.abs(r.altura - a.altura))} m ${a.altura >= r.altura ? 'sobre' : 'debajo de'}l récord de ${r.anio}.` : '';
 
   let t;
   if (a.altura >= r.altura) t = `El río Paraguay superó el récord de ${r.anio} en Clorinda`;

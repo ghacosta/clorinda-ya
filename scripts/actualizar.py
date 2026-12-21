@@ -112,8 +112,12 @@ def fecha_pna(s):
 
 # ---------------------------------------------------------------- Prefectura
 
+# Prefectura a veces no responde a servidores fuera de Argentina: se falla rápido
+PNA_INTENTOS, PNA_TIMEOUT = 2, 20
+
+
 def pna_tabla():
-    t = bajar(PNA)
+    t = bajar(PNA, intentos=PNA_INTENTOS, timeout=PNA_TIMEOUT)
     filas = []
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", t, flags=re.S):
         celdas = [texto(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, flags=re.S)]
@@ -139,7 +143,7 @@ def pna_tabla():
 
 
 def pna_historial(ident, dias=30):
-    t = bajar(f"{PNA}?page=historico&tiempo={dias}&id={ident}")
+    t = bajar(f"{PNA}?page=historico&tiempo={dias}&id={ident}", intentos=PNA_INTENTOS, timeout=PNA_TIMEOUT)
     serie = []
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", t, flags=re.S):
         c = [texto(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S)]
@@ -303,8 +307,12 @@ def main():
         fuentes[clave] = {"valor": valor, "obtenido": obtenido}
 
     correr("pna_tabla", pna_tabla)
+    pna_ok = not any(e.startswith("pna_tabla") for e in errores)
     for ident, clave in PNA_HISTORIAL.items():
-        correr(f"pna_historial_{clave}", lambda i=ident: pna_historial(i))
+        if pna_ok:
+            correr(f"pna_historial_{clave}", lambda i=ident: pna_historial(i))
+        else:
+            fuentes[f"pna_historial_{clave}"] = fuentes_viejas.get(f"pna_historial_{clave}", {"valor": None, "obtenido": None})
     for clave, est in INA_PRONO.items():
         correr(f"ina_pronostico_{clave}", lambda e=est: ina_pronostico(e))
     correr("ina_observado_pilcomayo", lambda: ina_observado(55))
