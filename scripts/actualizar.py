@@ -17,6 +17,7 @@ Uso:
 """
 
 import html
+import os
 import json
 import re
 import sys
@@ -37,6 +38,8 @@ ARG = timezone(timedelta(hours=-3))
 UA = "ClorindaYa/1.0 (monitoreo comunitario del rio Paraguay)"
 
 PNA = "https://contenidosweb.prefecturanaval.gob.ar/alturas/"
+# Puente en Cloudflare (worker/worker.js): Prefectura bloquea a GitHub Actions
+PNA_PUENTE = os.environ.get("PNA_PUENTE", "https://pna.clorinda-ya.workers.dev/")
 INA = "https://alerta.ina.gob.ar/a5"
 DMH = "https://www.meteorologia.gov.py/wp-json/wp/v2/posts"
 
@@ -112,12 +115,23 @@ def fecha_pna(s):
 
 # ---------------------------------------------------------------- Prefectura
 
-# Prefectura a veces no responde a servidores fuera de Argentina: se falla rápido
+# Prefectura no responde a algunos datacenters: se prueba el puente y después
+# la conexión directa, fallando rápido en cada uno
 PNA_INTENTOS, PNA_TIMEOUT = 2, 20
 
 
+def bajar_pna(consulta=""):
+    errores = []
+    for base in filter(None, [PNA_PUENTE, PNA]):
+        try:
+            return bajar(base + consulta, intentos=PNA_INTENTOS, timeout=PNA_TIMEOUT)
+        except Exception as e:  # noqa: BLE001
+            errores.append(str(e))
+    raise RuntimeError(" | ".join(errores))
+
+
 def pna_tabla():
-    t = bajar(PNA, intentos=PNA_INTENTOS, timeout=PNA_TIMEOUT)
+    t = bajar_pna()
     filas = []
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", t, flags=re.S):
         celdas = [texto(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, flags=re.S)]
@@ -143,7 +157,7 @@ def pna_tabla():
 
 
 def pna_historial(ident, dias=30):
-    t = bajar(f"{PNA}?page=historico&tiempo={dias}&id={ident}", intentos=PNA_INTENTOS, timeout=PNA_TIMEOUT)
+    t = bajar_pna(f"?page=historico&tiempo={dias}&id={ident}")
     serie = []
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", t, flags=re.S):
         c = [texto(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S)]

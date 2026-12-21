@@ -12,6 +12,7 @@ scripts/actualizar.py  ──(cada 30 min, GitHub Actions)──>  data/datos.js
 
 - `scripts/actualizar.py` consulta las fuentes y escribe `data/datos.json`. Si una fuente falla, conserva su último dato bueno y lo anota en `errores`. Solo usa la biblioteca estándar de Python.
 - La página es estática (HTML, CSS y JS sin compilar), lee `data/datos.json` y se refresca sola cada 10 minutos.
+- Prefectura descarta las conexiones desde GitHub Actions, así que se la consulta a través de un puente en Cloudflare Workers (`worker/`, plan gratuito): https://pna.clorinda-ya.workers.dev/. Solo trae las páginas de alturas de Prefectura y las guarda en caché 5 minutos. Si el puente falla, el recolector intenta la conexión directa, y si eso también falla conserva el último dato bueno.
 - `data/pna_historial.json` y `data/dmh_historial.json` se van acumulando con cada corrida, porque la Prefectura publica su historial con días de atraso y la DMH publica un parte por día.
 - `data/historicos.json` guarda los máximos anuales desde 1910. Se regenera a mano con `python3 scripts/actualizar.py --historicos`.
 
@@ -49,5 +50,7 @@ python3 -m http.server 8000
 4. En la pestaña **Actions**, correr "Actualizar datos" una vez a mano. Después corre sola cada 30 minutos.
 
 La dirección queda como `https://<usuario>.github.io/<repositorio>/`. También sirve Netlify, Vercel o Cloudflare Pages: cualquier hosting estático.
+
+Para modificar el puente: `cd worker && npx wrangler deploy` (requiere `npx wrangler login` con la cuenta de Cloudflare dueña de `clorinda-ya.workers.dev`).
 
 Nota: GitHub pausa los workflows programados de un repositorio sin actividad durante 60 días. Mientras la crecida esté activa, los commits de datos lo mantienen vivo.
