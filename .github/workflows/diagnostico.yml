@@ -1,0 +1,16 @@
+name: Diagnostico Prefectura (temporal)
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Conectividad
+        run: |
+          curl -s https://ipinfo.io/json | head -8 || true
+          for u in https://contenidosweb.prefecturanaval.gob.ar/alturas/ https://www.argentina.gob.ar/prefecturanaval https://alerta.ina.gob.ar/a5/; do
+            echo "== $u"
+            curl -4 -s -o /dev/null -m 25 -w "http %{http_code} connect %{time_connect}s total %{time_total}s\n" "$u" || echo "fallo (exit $?)"
+          done
+          echo "== TCP 443 directo"; timeout 15 bash -c '</dev/tcp/192.231.120.130/443' && echo abierto || echo "sin respuesta"
+          echo "== TCP 80 directo"; timeout 15 bash -c '</dev/tcp/192.231.120.130/80' && echo abierto || echo "sin respuesta"
