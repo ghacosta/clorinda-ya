@@ -39,6 +39,10 @@ a{color:inherit}
 .cambio{margin:0;font-size:18px;font-weight:500}
 .hora{margin:4px 0 16px;opacity:.75;font-size:14px}
 .boton{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#fff;color:var(--rio);font-weight:600;text-decoration:none}
+/* Botón de WhatsApp: verde de la marca, oscurecido para que el texto blanco se lea */
+.boton.wsp{gap:10px;min-height:52px;padding:0 22px;background:#1da851;color:#fff;font-size:19px;font-weight:700;border-radius:999px;box-shadow:0 2px 0 #0d7a3a}
+.boton.wsp:hover{background:#179747}
+.ico{width:24px;height:24px;flex:none}
 .boton:focus-visible,a:focus-visible{outline:3px solid var(--alerta);outline-offset:2px}
 figure{margin:0}
 figcaption{font-size:13px;opacity:.75;margin-top:6px}
@@ -97,6 +101,12 @@ svg text{font:12px Inter,sans-serif}
 .totales span{white-space:nowrap}
 @media(max-width:600px){.lluvia{grid-template-columns:minmax(0,1fr)}.totales{grid-column:1}}
 
+/* Pie */
+.pie{background:var(--rio);color:#fff;padding:28px 0}
+.pie .ancho{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.pie p{margin:0}
+.ig{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:600}
+.ig:hover span{text-decoration:underline}
 .fuentes{padding-left:1.2em}
 .fuentes li{margin:6px 0}
 .aviso-error{background:#fff2d6;color:#3b2a00;padding:10px 14px;border-radius:6px;font-size:14px}
