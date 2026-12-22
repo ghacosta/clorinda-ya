@@ -41,5 +41,15 @@
   "Villeta": 8.36,
   "Pilar": 8.47,
   "_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-3/"
+ },
+ "2026-12-22": {
+  "Isla Margarita": 7.33,
+  "Concepción": 9.5,
+  "Rosario": 8.99,
+  "Asunción": 8.68,
+  "Pilar": 8.65,
+  "Villeta": 8.53,
+  "Vallemí": 7.84,
+  "_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-4/"
  }
 }
