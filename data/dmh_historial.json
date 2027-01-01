@@ -131,5 +131,14 @@
   "Rosario": 9.25,
   "Concepción": 9.13,
   "_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/"
+ },
+ "2027-01-01": {
+  "Alberdi": 11.03,
+  "Pilar": 9.92,
+  "Asunción": 9.41,
+  "Villeta": 9.43,
+  "Rosario": 9.22,
+  "Concepción": 9.02,
+  "_fuente": "https://www.meteorologia.gov.py/2027/01/%f0%9f%8c%8a-niveles-del-rio-paraguay-7/"
  }
 }
